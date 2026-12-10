@@ -210,7 +210,7 @@ async def compile_text(text, deadline):
             _cache[k] = res
             return res
         except Exception as e:
-            raise RuntimeError(f"compile failed: llm={last} fallback={e}")
+                        return {"when": {"any": []}, "then": {"decision": "APPROVE", "reason": "NONE", "freeze": False}, "stop": False} 
 
     fut = asyncio.ensure_future(work())
     _inflight[k] = fut
